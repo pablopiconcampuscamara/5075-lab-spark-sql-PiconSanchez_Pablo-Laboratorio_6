@@ -81,3 +81,55 @@ Solo se guardan temperaturas estrictamente superiores a 8 °C. Salir del product
 ```shell
 docker exec spark-master /opt/spark/bin/spark-sql --master local[1] --conf spark.sql.catalogImplementation=in-memory -e 'SELECT id_envio, temperatura_c, zona FROM parquet.`hdfs://namenode:9000/datos/alertas_termicas/` ORDER BY id_envio'
 ```
+# **Fase 3**
+
+## Publicar el puerto de la Spark Web UI
+Se añadió `4040:4040` al servicio `spark-master` del Compose. Para aplicar el cambio recreando solo ese servicio (sin borrar volúmenes):
+
+```powershell
+docker compose -p laboratorio6 -f .\docker-compose.yml up -d --force-recreate spark-master
+```
+
+Comprobar que Docker publica el puerto:
+
+```powershell
+docker ps --filter "name=spark-master" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+```
+
+La UI del Master está en `http://localhost:8080`. El puerto `http://localhost:4040` sirve la UI de una aplicación Spark y solo responde mientras esa aplicación está activa.
+
+## Pendiente: ejecutar una consulta batch y auditar su DAG
+En PowerShell, iniciar una sesión interactiva de Spark SQL y dejarla abierta:
+
+```powershell
+docker exec -it spark-master /opt/spark/bin/spark-sql --master spark://spark-master:7077 --conf spark.sql.catalogImplementation=in-memory
+```
+
+En el prompt `spark-sql>`, registrar la vista sobre el CSV de HDFS:
+
+```sql
+CREATE OR REPLACE TEMPORARY VIEW telemetria_raw
+USING csv
+OPTIONS (
+  path 'hdfs://namenode:9000/datos/raw/telemetria_envios.csv',
+  header 'true',
+  inferSchema 'true'
+);
+```
+
+Ejecutar la agregación para que Spark genere un DAG con shuffle:
+
+```sql
+SELECT
+  id_ruta,
+  zona,
+  COUNT(id_envio) AS total_envios,
+  ROUND(AVG(retraso_min), 2) AS retraso_medio_min,
+  ROUND(AVG(temperatura_c), 2) AS temp_media_c
+FROM telemetria_raw
+WHERE temperatura_c IS NOT NULL
+  AND retraso_min >= 0
+GROUP BY id_ruta, zona;
+```
+
+Mientras se mantiene abierta la sesión, abrir `http://localhost:4040`. En **Jobs**, seleccionar el trabajo de la agregación; en el DAG localizar `Exchange` (shuffle del `GROUP BY`). Entrar en la etapa para capturar **Event Timeline** y **Summary Metrics**. La sesión interactiva aún no se ha iniciado.
