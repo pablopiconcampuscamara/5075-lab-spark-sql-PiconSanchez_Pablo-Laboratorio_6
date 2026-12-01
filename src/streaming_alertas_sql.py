@@ -1,6 +1,5 @@
 from pyspark.sql import SparkSession
 
-
 # Crea la sesión de Spark
 spark = SparkSession.builder.appName("StreamingAlertasSQL").getOrCreate()
 
@@ -64,4 +63,4 @@ query = (
 )
 
 # Mantiene vivo el proceso mientras la consulta de streaming está activa.
-query.awaitTermination()
+query.awaitTermination()  
