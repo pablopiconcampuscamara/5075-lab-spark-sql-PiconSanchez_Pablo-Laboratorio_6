@@ -34,7 +34,6 @@ WHERE temperatura_c IS NOT NULL
   AND retraso_min >= 0
 GROUP BY id_ruta, zona;
 
-
 SELECT id_ruta, zona, total_envios, retraso_medio_min, temp_media_c
 FROM resumen_rutas
 ORDER BY retraso_medio_min DESC
