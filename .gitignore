@@ -1,0 +1,25 @@
+# Logs locales
+*.log
+logs/
+
+# Metadatos y archivos generados por Spark/Hive
+metastore_db/
+spark-warehouse/
+derby.log
+_metadata
+_common_metadata
+*.crc
+
+# Checkpoints locales de Spark Streaming
+checkpoint/
+checkpoints/
+
+# Caches y archivos temporales de Python
+cache/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
