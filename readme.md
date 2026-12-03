@@ -8,9 +8,9 @@ En el proyecto usaremos una arquitectura de procesamiento de datos sobre un cont
 ## 1. Arquitectura y Estructura del Repositorio
 
 ### Componentes del Clúster
-* **HDFS:** 
-* **Apache Kafka:** 
-* **Apache Spark:** 
+* **HDFS:** Sistema de archivos distribuidos que actua como almacenamiento persistente en la plataforma. Aloja los datos en `/datos/raw`, las tablas en formato parquet en `/datos/curated`, las alertas en `/datos/raw`, y los metadatos de control de estado del streaming `/checkpoints/alertas_termicas`.
+* **Apache Kafka:** Ingesta los eventos JSON generados por los sensores de temperatura a través del topic `telemetria-sensores`.
+* **Apache Spark (`spark-master` y `spark-worker`):** Motor de procesamiento unificado encargado tanto de ejecutar las transformaciones ETL históricas mediante `spark-sql` como de procesar el flujo continuo desde Kafka usando `spark.sql()`. Expone la interfaz del clúster en el puerto `8080` y la de monitorización de aplicaciones activas en el `4040`.
 
 ### Estructura de Carpetas
 
@@ -22,4 +22,5 @@ En el proyecto usaremos una arquitectura de procesamiento de datos sobre un cont
 ├── src/ \
 │   └── streaming_alertas_sql.py \
 └── docs/ \
-    └── informe_evidencias.pdf 
+    └── informe_evidencias.pdf        
+    └── comandos_usados.md *(extra)*
