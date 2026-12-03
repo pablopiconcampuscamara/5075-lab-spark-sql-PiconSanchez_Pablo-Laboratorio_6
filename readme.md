@@ -24,3 +24,39 @@ En el proyecto usaremos una arquitectura de procesamiento de datos sobre un cont
 └── docs/ \
     └── informe_evidencias.pdf        
     └── comandos_usados.md *(extra)*
+
+---
+
+## 2. Prerrequisitos y Despliegue de Infraestructura (Fase 0)
+
+### Requisitos Previos
+
+Para esta práctica usaremos Docker como estamos acostumbrados, nuestro docker compose está ajustado para que tengamos en una sola red nuestro maestro y esclavo de hadoop (Namenode y Datanode), kafka y spark.
+
+### Despliegue de Contenedores y Exposición de Puertos
+
+Con nuestro docker ajustado, lo levantamos con
+
+```powershell
+docker-compose up -d
+``` 
+#### Nota: 
+
+He cambiado y añadido puertos en spark, había conflicto con WSL y no había para el spark web ui.
+
+### Preparación del Sistema de Archivos en HDFS
+
+#### Creación de carpetas
+
+```powershell
+`docker exec namenode hdfs dfs -mkdir -p /datos/raw /datos/curated /datos/alertas_termicas /checkpoints/alertas_termicas`
+```
+
+---
+
+#### Subir el dataset en RAW a la carpeta de /datos/raw
+
+```powershell
+`docker exec namenode hdfs dfs -put /lab-data/telemetria_envios.csv /datos/raw/`
+```
+---
