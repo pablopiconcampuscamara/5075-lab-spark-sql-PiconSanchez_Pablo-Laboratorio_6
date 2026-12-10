@@ -1,0 +1,24 @@
+PS C:\Users\EXPERTO\Desktop\Laboratorios\Laboratorio 6\5075-lab-spark-sql-PiconSanchez_Pablo> docker exec spark-master /opt/spark/bin/spark-sql --master spark://spark-master:7077 -f /tmp/auditoria_calidad.sql
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/10 18:57:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/10 18:58:01 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/10 18:58:01 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/10 18:58:03 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/10 18:58:03 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.18.0.7
+Spark Web UI available at http://spark-master:4040
+Spark master: spark://spark-master:7077, Application Id: app-20261210185800-0012
+Time taken: 1.161 seconds
+Time taken: 2.738 seconds
+500     450     50      90.00
+
+
+
+
+
+Time taken: 0.984 seconds, Fetched 1 row(s)
+PS C:\Users\EXPERTO\Desktop\Laboratorios\Laboratorio 6\5075-lab-spark-sql-PiconSanchez_Pablo> docker exec namenode hdfs dfs -ls /datos/cuarentena/batch_rechazados/                                             
+Found 2 items
+-rw-r--r--   3 spark supergroup          0 2026-12-10 18:58 /datos/cuarentena/batch_rechazados/_SUCCESS
+-rw-r--r--   3 spark supergroup       3073 2026-12-10 18:58 /datos/cuarentena/batch_rechazados/part-00000-e2897ff6-b964-4ebb-bab0-a4cda593c751-c000.snappy.parquet
+PS C:\Users\EXPERTO\Desktop\Laboratorios\Laboratorio 6\5075-lab-spark-sql-PiconSanchez_Pablo> 

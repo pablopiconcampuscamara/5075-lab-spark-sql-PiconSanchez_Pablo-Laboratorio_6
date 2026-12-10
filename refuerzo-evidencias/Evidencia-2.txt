@@ -1,0 +1,10 @@
+ENV-0001        RUTA-O02        Oeste   5.6     CRITICA
+ENV-0001        RUTA-O02        Oeste   5.6     CRITICA
+ENV-0002        RUTA-N02        Norte   2.56    ALTA
+ENV-0002        RUTA-N02        Norte   2.56    ALTA
+ENV-0004        RUTA-C01        Centro  3.79    ALTA
+ENV-0004        RUTA-C01        Centro  3.79    ALTA
+ENV-0006        RUTA-O02        Oeste   4.1     ALTA
+ENV-0006        RUTA-O02        Oeste   4.1     ALTA
+TEST-LEFT-001   RUTA-INEXISTENTE        Prueba  NULL    CRITICA
+TEST-LEFT-001   RUTA-INEXISTENTE        Prueba  NULL    CRITICA
