@@ -59,4 +59,4 @@ El análisis entre la ejecución actual (`StreamingEnriquecidosSQL`) y la práct
 
 [1] The Apache Software Foundation, «Performance Tuning - Spark SQL, DataFrames and Datasets Guide», *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategy-hints. [Accedido: 11-dic-2026].
 
-[2] Apache Software Foundation, "Web UI - Spark Documentation," *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/web-ui.html
+[2] Apache Software Foundation, «Web UI - Spark Documentation,» *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/web-ui.html
