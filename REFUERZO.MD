@@ -36,8 +36,6 @@ El análisis entre la ejecución actual (`StreamingEnriquecidosSQL`) y la práct
         <p><strong>Plan físico del JOIN</strong></p>
         <img src="refuerzo-evidencias/Evidencia-3-sql-dataframe-1.png" alt="Plan físico E3, parte 1" width="100%">
         <img src="refuerzo-evidencias/Evidencia-3-sql-dataframe-2.png" alt="Plan físico E3, parte 2" width="100%">
-        <p><strong>Métricas de stages</strong></p>
-        <img src="refuerzo-evidencias/Evidencia-3-stages.png" alt="Stages E3 con métricas de shuffle" width="100%">
       </td>
       <td valign="top">
         <p><strong>Auditoría de Spark Web UI</strong></p>
@@ -55,8 +53,31 @@ El análisis entre la ejecución actual (`StreamingEnriquecidosSQL`) y la práct
 
 ---
 
+## Evidencias
+
+### Evidencia 1:
+
+![Cuarentena y KPI de integridad](refuerzo-evidencias/Evidencia-1.png)
+
+### Evidencia 2:
+
+![Enriquecimiento Stream-Static](refuerzo-evidencias/Evidencia-2.png)
+
+### Evidencia 3:
+
+![Auditoría de Join y Shuffle](refuerzo-evidencias/Evidencia-3-sql-dataframe-1.png)
+
+![Auditoría de Join y Shuffle - continuación](refuerzo-evidencias/Evidencia-3-sql-dataframe-2.png)
+
+### Evidencia 3 (Stages):
+
+![captura de la pestaña SQL / DataFrame o Stages](refuerzo-evidencias/Evidencia-3-stages.png)
+
+
+---
+
 ### Referencias
 
 [1] The Apache Software Foundation, «Performance Tuning - Spark SQL, DataFrames and Datasets Guide», *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategy-hints. [Accedido: 11-dic-2026].
 
-[2] Apache Software Foundation, "Web UI - Spark Documentation," *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/web-ui.html
+[2] Apache Software Foundation, «Web UI - Spark Documentation,» *Apache Spark Documentation*. [En línea]. Disponible: https://spark.apache.org/docs/latest/web-ui.html
