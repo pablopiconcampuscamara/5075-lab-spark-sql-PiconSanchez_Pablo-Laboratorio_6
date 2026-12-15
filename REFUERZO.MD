@@ -36,8 +36,6 @@ El análisis entre la ejecución actual (`StreamingEnriquecidosSQL`) y la práct
         <p><strong>Plan físico del JOIN</strong></p>
         <img src="refuerzo-evidencias/Evidencia-3-sql-dataframe-1.png" alt="Plan físico E3, parte 1" width="100%">
         <img src="refuerzo-evidencias/Evidencia-3-sql-dataframe-2.png" alt="Plan físico E3, parte 2" width="100%">
-        <p><strong>Métricas de stages</strong></p>
-        <img src="refuerzo-evidencias/Evidencia-3-stages.png" alt="Stages E3 con métricas de shuffle" width="100%">
       </td>
       <td valign="top">
         <p><strong>Auditoría de Spark Web UI</strong></p>
@@ -52,6 +50,29 @@ El análisis entre la ejecución actual (`StreamingEnriquecidosSQL`) y la práct
 
 * **Comportamiento del Shuffle:** En la ejecución actual, el volumen de datos transferidos por *micro-batch* es ligeramente menor (**1040.0 B** - **1.4 KiB**) para la misma cantidad de registros (13), lo que refleja una serialización más compacta en la agregación (`HashAggregate`). Además, el cruce con los datos estáticos evita un *shuffle* masivo usando `BroadcastHashJoin`, manteniendo el tráfico de red en niveles mínimos.
 * **Incremento de Stages:** Mientras que la práctica anterior ejecutaba un flujo finito por lotes, la aplicación actual mantiene una consulta continua que genera un nuevo conjunto de *jobs* y *stages* por cada intervalo de procesamiento, explicando el incremento hasta las **10 etapas** registradas [2].
+
+---
+
+## Evidencias
+
+### Evidencia 1:
+
+![Cuarentena y KPI de integridad](refuerzo-evidencias/Evidencia-1.png)
+
+### Evidencia 2:
+
+![Enriquecimiento Stream-Static](refuerzo-evidencias/Evidencia-2.png)
+
+### Evidencia 3:
+
+![Auditoría de Join y Shuffle](refuerzo-evidencias/Evidencia-3-sql-dataframe-1.png)
+
+![Auditoría de Join y Shuffle - continuación](refuerzo-evidencias/Evidencia-3-sql-dataframe-2.png)
+
+### Evidencia 3 (Stages):
+
+![captura de la pestaña SQL / DataFrame o Stages](refuerzo-evidencias/Evidencia-3-stages.png)
+
 
 ---
 
